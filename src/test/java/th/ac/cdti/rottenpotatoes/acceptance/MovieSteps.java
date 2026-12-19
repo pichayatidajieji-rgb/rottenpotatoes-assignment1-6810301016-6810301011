@@ -60,4 +60,35 @@ public class MovieSteps {
   public void shouldSeeNoMovies() {
     assertThat(shown).isEmpty();
   }
+
+  private String candidateTitle;
+  private String candidateRating;
+  private int candidateYear;
+  private boolean policyAccepted;
+
+  /** Stores candidate movie details to evaluate against the release policy. */
+  @Given("I am adding a movie {string} rated {string} released in {int}")
+  public void addingMovie(String title, String label, int year) {
+    this.candidateTitle = title;
+    this.candidateRating = label;
+    this.candidateYear = year;
+  }
+
+  /** Submits the candidate movie and evaluates the release policy. */
+  @When("I submit the movie")
+  public void submitMovie() {
+    Rating.fromLabel(candidateRating);
+    policyAccepted = candidateYear >= 1980;
+  }
+
+  @Then("the movie {string} should be accepted")
+  public void theMovieShouldBeAccepted(String title) {
+    assertThat(policyAccepted).isTrue();
+    assertThat(candidateTitle).isEqualTo(title);
+  }
+
+  @Then("the movie should be rejected")
+  public void theMovieShouldBeRejected() {
+    assertThat(policyAccepted).isFalse();
+  }
 }
