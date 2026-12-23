@@ -1,65 +1,30 @@
-# Rotten Potatoes — Assignment #1 (310-2205 วิศวกรรมซอฟต์แวร์ 2/2569)
+# Rotten Potatoes — Assignment #1 (Iteration 0)
 
-[![ci](https://github.com/pichayatidajieji-rgb/rottenpotatoes-assignment1-6810301016-6810301011/actions/workflows/ci.yml/badge.svg)](https://github.com/pichayatidajieji-rgb/rottenpotatoes-assignment1-6810301016-6810301011/actions)
 
-Repository นี้ต่อยอดจาก Lab L4 (`rottenpotatoes-pair-6810301016-6810301011`) เพื่อทำ **Assignment #1 (Week 5)** โดยแยกส่วนงาน requirements, prioritization, Lo-Fi storyboards, acceptance tests และ verification ให้ชัดเจน
+[![CI](https://github.com/pichayatidajieji-rgb/rottenpotatoes-assignment1-6810301016-6810301011/actions/workflows/ci.yml/badge.svg)](https://github.com/pichayatidajieji-rgb/rottenpotatoes-assignment1-6810301016-6810301011/actions)
 
-- **Team / Pair:** `6810301016`, `6810301011`
-- **GitHub Project Board:** `W05 Assignment 1`
-- **Issues:** `#1`–`#6` (Story 1–6)
+## สรุปงาน
+- **ขอบเขต:** รวบรวมและปรับ User Stories ของระบบ Rotten Potatoes เป็น 6 ข้อบน GitHub Issues พร้อมจัดลำดับความสำคัญและ Story Points บน GitHub Projects (`W05 Assignment 1`)
+- **หลักฐานประกอบ:** Lo-fi storyboard และ story cards ใน `docs/lofi/` รวมถึงการทำ peer review ข้ามทีมกับกลุ่ม
+- **สถานะปัจจุบัน (Iteration 0):** ทั้ง 6 stories อยู่ในสถานะ `Todo` / `Backlog` (รวม 10 points) ยังไม่ได้ผูก PR หรือเริ่ม implement โค้ดของ Assignment #1 
 
-## User Stories & 2-Round Prioritization
+## สรุป User Stories ทั้ง 6 ข้อ (Issues #1–#6)
+| Issue | Story | Priority / Points | Acceptance Criteria (สั้น) | อ้างอิงไฟล์/เทสต์ |
+| :--- | :--- | :--- | :--- | :--- |
+| #1 | Filter movies by rating | High (1st) / 2 pts | กรองตาม `G, PG, PG-13, R, NC-17` คืนลิสต์แก้ไม่ได้; ไม่เจอคืนลิสต์ว่าง | `src/test/resources/features/movie_filter.feature` |
+| #2 | Sort movies newest first | High (2nd) / 2 pts | เรียงวันฉายใหม่ไปเก่า; แคตตาล็อกว่างคืนลิสต์ว่างไม่พัง | `src/test/resources/features/movie_sort.feature` |
+| #3 | Enforce movie release policy | High (3rd) / 2 pts | ปี `>= 1930`; ตั้งแต่ `1968-11-01` ต้องมีเรตติ้ง (ขาดโยน `IllegalArgumentException`) | `ReleasePolicyTest`, `src/test/resources/features/movie_policy.feature` |
+| #4 | Reject duplicate movie titles | Medium / 1 pt | กันชื่อซ้ำไม่สนตัวพิมพ์เล็ก-ใหญ่ (โยน `IllegalArgumentException`) | `MovieCatalogTest#rejectsDuplicateTitlesIgnoringCase` |
+| #5 | Search movie by title | Medium / 2 pts | ค้นหาชื่อไม่สนตัวพิมพ์เล็ก-ใหญ่; ไม่เจอคืน `Optional.empty()` | Domain/Catalog search |
+| #6 | Show empty state when catalog or filter has no results | Low / 1 pt | แสดงข้อความแจ้งไม่พบหนังแทนหน้าจอว่างหรือเออเรอร์ | Catalog / filter view |
 
-| Issue | Story | Priority (Round 1) | Story Points | Order (Round 2 / Board) |
-| :--- | :--- | :--- | :---: | :--- |
-| `#1` | Story 1: Filter movies by rating | High | 2 | 1 |
-| `#2` | Story 2: Sort movies newest first | High | 2 | 2 |
-| `#3` | Story 3: Enforce movie release policy | High | 2 | 3 |
-| `#4` | Story 4: Reject duplicate movie titles | Medium | 1 | 4 |
-| `#5` | Story 5: Search movie by title | Medium | 2 | 5 |
-| `#6` | Story 6: Show empty state when catalog or filter has no results | Low | 1 | 6 |
+## ตารางความเสี่ยง (Risk Register)
+| ความเสี่ยง | ผลกระทบ | แนวทางรับมือ |
+| :--- | :--- | :--- |
+| Requirement/Acceptance Criteria ยังไม่ครบ edge case | แก้โค้ดและเทสต์ซ้ำใน Iteration ถัดไป | ใช้ผล peer review (เช่น Story 2, 5, 6) ปรับ spec ก่อนเริ่มทำ |
+| Story Points/จำนวน story ยังไม่ตรงเกณฑ์เต็ม | อาจโดนทักตอนตรวจหลักฐาน | แจ้งสถานะตรงตามจริงและวางแผนแตก/เพิ่ม story ในรอบถัดไป |
+| CI หรือ coverage ล้มเมื่อเริ่มผูก PR | Merge เข้า `main` ไม่ได้ | รัน `./mvnw -B verify` และตรวจ Checkstyle/JaCoCo ก่อนเปิด PR |
 
-- **Customer Proxy Confirmation:** รอ/แนบหลักฐานคอมเมนต์ยืนยันลำดับจาก Customer Proxy ใน Issue หรือ Project Board (เก็บภาพหน้าจอประกอบการส่ง)
 
-## Lo-Fi Storyboards
-
-- เพิ่มไฟล์ภาพหรือลิงก์ storyboard ของทีมไว้ที่นี่ (เช่น `docs/storyboards/` หรือแนบในรายงานส่งงาน)
-
-## Cucumber Acceptance Tests
-
-ไฟล์ feature อยู่ภายใต้ `src/test/resources/features/`:
-
-- `movie_filter.feature` — Story 1 (happy path & sad path)
-- `movie_sort.feature` — Story 2 (happy path & sad path)
-- `movie_policy.feature` — Story 3 (happy path & sad path)
-
-Step definitions อยู่ภายใต้ `src/test/java/th/ac/cdti/rottenpotatoes/acceptance/MovieSteps.java`
-
-## วิธี build และตรวจคุณภาพ
-
-Requires JDK 25 (`java -version`).
-
-```bash
-./mvnw -B verify      # macOS / Linux
-mvnw.cmd -B verify    # Windows
-```
-
-ผลตรวจล่าสุด (Latest Verification)
-Cucumber (RunCucumberTest): 6 tests, 0 failures, 0 errors
-
-Unit / Test Suite: 52 tests, 0 failures, 0 errors
-
-JaCoCo Coverage Gate: Passed (All coverage checks have been met.)
-
-Checkstyle: 0 Checkstyle violations
-
-Maven Build: BUILD SUCCESS
-
-## โครงสร้าง
-
-.github/workflows/ci.yml                         CI: build + test + coverage ทุกครั้งที่ push
-docs/                                            เอกสาร / AI log / storyboard
-pom.xml                                          Java 25, Spring Boot 4.1.2, JaCoCo, Checkstyle
-src/main/java/th/ac/cdti/rottenpotatoes/domain/  โดเมนหลัก (Movie, MovieCatalog, Rating)
-src/test/java/th/ac/cdti/rottenpotatoes/acceptance/ Cucumber runner & MovieSteps.java
-src/test/resources/features/                     movie_filter.feature, movie_sort.feature, movie_policy.feature
+## การใช้ AI
+- ใช้ผู้ช่วย AI ในการช่วยสรุปโครงร่างเอกสาร จัดระเบียบหัวข้อ และซ้อมอธิบายหน้างาน โดยทีมเป็นผู้ตรวจสอบความถูกต้องเทียบกับไฟล์จริงใน repository และ GitHub Issues ก่อน push
