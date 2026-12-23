@@ -1,12 +1,11 @@
 # Rotten Potatoes — Assignment #1 (Iteration 0)
 
-
 [![CI](https://github.com/pichayatidajieji-rgb/rottenpotatoes-assignment1-6810301016-6810301011/actions/workflows/ci.yml/badge.svg)](https://github.com/pichayatidajieji-rgb/rottenpotatoes-assignment1-6810301016-6810301011/actions)
 
 ## สรุปงาน
 - **ขอบเขต:** รวบรวมและปรับ User Stories ของระบบ Rotten Potatoes เป็น 6 ข้อบน GitHub Issues พร้อมจัดลำดับความสำคัญและ Story Points บน GitHub Projects (`W05 Assignment 1`)
-- **หลักฐานประกอบ:** Lo-fi storyboard และ story cards ใน `docs/lofi/` รวมถึงการทำ peer review ข้ามทีมกับกลุ่ม
-- **สถานะปัจจุบัน (Iteration 0):** ทั้ง 6 stories อยู่ในสถานะ `Todo` / `Backlog` (รวม 10 points) ยังไม่ได้ผูก PR หรือเริ่ม implement โค้ดของ Assignment #1 
+- **หลักฐานประกอบ:** Lo-fi storyboard และ story cards ใน `docs/lofi/` รวมถึงการทำ peer review ข้ามทีมกับกลุ่ม `Wipawee12`
+- **สถานะปัจจุบัน (Iteration 0):** ทั้ง 6 stories อยู่ในสถานะ `Todo` / `Backlog` (รวม 10 points) ยังไม่ได้ผูก PR หรือเริ่ม implement โค้ดของ Assignment #1
 
 ## สรุป User Stories ทั้ง 6 ข้อ (Issues #1–#6)
 | Issue | Story | Priority / Points | Acceptance Criteria (สั้น) | อ้างอิงไฟล์/เทสต์ |
@@ -25,6 +24,9 @@
 | Story Points/จำนวน story ยังไม่ตรงเกณฑ์เต็ม | อาจโดนทักตอนตรวจหลักฐาน | แจ้งสถานะตรงตามจริงและวางแผนแตก/เพิ่ม story ในรอบถัดไป |
 | CI หรือ coverage ล้มเมื่อเริ่มผูก PR | Merge เข้า `main` ไม่ได้ | รัน `./mvnw -B verify` และตรวจ Checkstyle/JaCoCo ก่อนเปิด PR |
 
+## การอ้างอิง
+1. Fox, A., & Patterson, D. — *Engineering Software as a Service* 
+2. Sommerville, I. — *Software Engineering*
 
 ## การใช้ AI
 - ใช้ผู้ช่วย AI ในการช่วยสรุปโครงร่างเอกสาร จัดระเบียบหัวข้อ และซ้อมอธิบายหน้างาน โดยทีมเป็นผู้ตรวจสอบความถูกต้องเทียบกับไฟล์จริงใน repository และ GitHub Issues ก่อน push
